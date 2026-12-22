@@ -5,13 +5,28 @@
 <title>Загрузка...</title>
 <style>
 *{box-sizing:border-box;user-select:none}
-body{background:#000;color:#b30000;font-family:'Courier New',monospace;margin:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.crt::before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.35) 50%),linear-gradient(90deg,rgba(255,0,0,.08),rgba(0,255,0,.02),rgba(0,0,255,.08));z-index:999;background-size:100% 3px,4px 100%;pointer-events:none}
-#locker-screen{position:fixed;inset:0;background:#050000;z-index:100;padding:20px;display:flex;flex-direction:column;justify-content:space-between;color:#f00;text-shadow:0 0 5px #f00}
-#hex-stream{font-size:12px;opacity:.7;height:60%;overflow:hidden;word-break:break-all;line-height:1.2}
-.locker-box{border:2px solid #f00;padding:15px;background:#140000;text-align:center}
+body{background:#000;color:#d00;font-family:'Consolas','Courier New',monospace;margin:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.crt::before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.35) 50%),linear-gradient(90deg,rgba(255,0,0,.08),rgba(0,255,0,.02),rgba(0,255,0,.08));z-index:999;background-size:100% 3px,4px 100%;pointer-events:none}
+
+/* ВИНЛОКЕР КАК В ВИДЕО */
+#locker-screen{position:fixed;inset:0;background:#1a0000;z-index:100;display:flex;flex-direction:column;justify-content:space-between;padding:25px;border:6px solid #f00}
+.win-header{background:#f00;color:#000;font-weight:bold;padding:8px 15px;display:flex;justify-content:space-between;font-size:16px}
+.win-body{display:flex;gap:25px;align-items:center;justify-content:center;flex:1;padding:20px}
+.skull-box{font-size:14px;line-height:14px;color:#f00;white-space:pre;border:2px solid #f00;padding:15px;background:#0a0000}
+.win-info{max-width:500px;color:#ff3333;text-align:left}
+.win-info h2{margin-top:0;color:#fff;background:#900;padding:5px 10px;font-size:18px}
+.win-timer{font-size:28px;color:#fff;font-weight:bold;margin:15px 0;text-shadow:0 0 10px #f00}
+.win-footer{border-top:2px solid #f00;padding-top:12px}
+.bar-wrap{width:100%;height:24px;border:2px solid #f00;background:#000;margin-top:8px}
+#bar-fill{width:0%;height:100%;background:#f00;transition:width 0.1s}
+
+/* СКРИМЕР ИЗ ТОЧЕК */
 #ascii-screamer{position:fixed;inset:0;background:#000;color:#fff;z-index:200;display:none;align-items:center;justify-content:center;font-size:10px;line-height:8px;white-space:pre;text-align:center;animation:shake .08s infinite}
+
+/* 25-Й КАДР */
 #flash-year{position:fixed;inset:0;background:rgba(180,0,0,.15);color:#fff;font-size:120px;font-weight:bold;display:none;align-items:center;justify-content:center;z-index:50;pointer-events:none;letter-spacing:20px;text-shadow:0 0 30px #f00}
+
+/* КВЕСТ */
 #main-quest{display:none;flex-direction:column;align-items:center;text-align:center;max-width:550px;padding:20px;z-index:10}
 #eye-container{width:130px;height:65px;border:2px solid #b30000;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:25px;box-shadow:0 0 25px #600;animation:blink 4.5s infinite;cursor:pointer}
 #pupil{width:26px;height:26px;background:#f00;border-radius:50%;box-shadow:0 0 15px #f00}
@@ -27,12 +42,54 @@ button:hover,.dl-btn:hover{background:#b30000;color:#000}
 </style>
 </head>
 <body class="crt" onclick="initAudio()">
+
 <div id="flash-year">2004</div>
+
 <div id="locker-screen">
-<div class="locker-box"><h2>[!] СИСТЕМА ЗАБЛОКИРОВАНА // ОБЪЕКТ 013 [!]</h2><p>ОБНАРУЖЕНО ПОДКЛЮЧЕНИЕ. ВАС ЗАМЕТИЛИ. ПЕРЕХВАТ ДАННЫХ...</p></div>
-<div id="hex-stream"></div>
-<div class="locker-box"><span id="lock-timer">ИНИЦИАЛИЗАЦИЯ ПРОТОКОЛА: 0%</span></div>
+    <div class="win-header">
+        <span>WINDOWS BOOT LOCK // MBR_OVERWRITE_013</span>
+        <span>[X] БЛОКИРОВКА АКТИВНА</span>
+    </div>
+    <div class="win-body">
+        <div class="skull-box">
+   .ed"""" """$$$$be.
+ -"           ^""**$$$e.
+."                   '$$$c
+/                      "4$$b
+d  3                      $$$$
+$  *                   .$$$$$$
+.$  ^c           $$$$$e$$$$$$$$.
+d$L  4.         4$$$$$$$$$$$$$$b
+$$$$b ^ceeeee.  4$$ECL.F*$$$$$$$
+$$$$P d$$$$F $ $$$$$$$$$- $$$$$$
+3$$$F "$$$$b   $"$$$$$$$  $$$$*"
+ $$P"  "$$b   .$ $$$$$...e$$
+  *c    ..    $$ 3$$$$$$$$$$eF
+    %ce""    $$$  $$$$$$$$$$*
+     *$e.    *** d$$$$$"L$$
+      $$$      4J$$$$$% $$$
+     $"'$=e....$*$$**$cz$$"
+     $  *=%4.$ L L$ P3$$$F
+     $   "%*ebJLzb$e$$$$$b
+      %..      4$$$$$$$$$$
+       $$$e   z$$$$$$$$$$
+        "*$c  "$$$$$$$P"
+          """*$$$$$$$"
+        </div>
+        <div class="win-info">
+            <h2>ВАША СИСТЕМА ЗАБЛОКИРОВАНА</h2>
+            <p>Диспетчер задач и безопасный режим отключены. Попытка перезагрузки приведет к удалению загрузочного сектора.</p>
+            <p>WATCHDOG: АКТИВЕН | КЛАВИАТУРА: ПЕРЕХВАЧЕНА</p>
+            <div class="win-timer" id="countdown">ОСТАЛОСЬ: 00:05:00</div>
+            <p style="font-size:12px;color:#aaa">Идет принудительный обход защиты...</p>
+        </div>
+    </div>
+    <div class="win-footer">
+        <div id="lock-timer">ПЕРЕХВАТ УПРАВЛЕНИЯ: 0%</div>
+        <div class="bar-wrap"><div id="bar-fill"></div></div>
+    </div>
 </div>
+
 <div id="ascii-screamer">
 ........................................................................
 ......................::::::::::::::::::::::::::::......................
@@ -60,26 +117,90 @@ button:hover,.dl-btn:hover{background:#b30000;color:#000}
 ....................::::::....................::::::....................
 ..........................::::::::::::::::::::..........................
 </div>
-<div id="main-quest">
-<div id="eye-container" onclick="playMorse()"><div id="pupil"></div></div>
-<h1 id="title">СИГНАЛ ПЕРЕХВАЧЕН</h1>
-<p id="desc">Нажми на глаз, чтобы прослушать морзянку. Расшифруй слово.</p>
-<div id="extra-tools"></div>
-<div id="controls"><input type="text" id="answer-input" placeholder="ВВЕДИ КОД" autocomplete="off"><br><button onclick="checkAnswer()">ПОДТВЕРДИТЬ</button></div>
-<div id="door-frame" onclick="winGame()"><div id="door"><div class="knob"></div></div></div>
-</div>
-<script>
-let level=1,audioCtx=null,audioInitialized=false;
-setTimeout(function(){document.title="ВАС ЗАМЕТИЛИ"},800);
-setInterval(function(){document.title=document.title==="ВАС ЗАМЕТИЛИ"?"ОН СМОТРИТ":"ВАС ЗАМЕТИЛИ"},2500);
-function initAudio(){if(!audioInitialized){audioCtx=new(window.AudioContext||window.webkitAudioContext)();audioInitialized=true;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sawtooth';o.frequency.value=48;g.gain.value=.04;o.connect(g);g.connect(audioCtx.destination);o.start()}}
-function playTone(d,w,f=600,t='sine',v=.15){if(!audioCtx)return;setTimeout(function(){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,audioCtx.currentTime);o.connect(g);g.connect(audioCtx.destination);o.start();setTimeout(function(){o.stop()},d)},w)}
-const hexEl=document.getElementById('hex-stream'),timerEl=document.getElementById('lock-timer');let progress=0;
-const lockerInterval=setInterval(function(){let c="";for(let i=0;i<180;i++)c+=Math.floor(Math.random()*16).toString(16).toUpperCase()+" ";hexEl.innerText=c+"\n"+hexEl.innerText;progress+=4;timerEl.innerText="ВЗЛОМ ДОСТУПА: "+Math.min(progress,100)+"% // IP ЗАФИКСИРОВАН";if(progress>=100){clearInterval(lockerInterval);triggerScreamer()}},120);
-function triggerScreamer(){document.getElementById('locker-screen').style.display='none';const s=document.getElementById('ascii-screamer');s.style.display='flex';playTone(450,0,140,'sawtooth',.4);playTone(450,10,920,'square',.3);setTimeout(function(){s.style.display='none';document.getElementById('main-quest').style.display='flex';setInterval(function(){const f=document.getElementById('flash-year');f.style.display='flex';setTimeout(function(){f.style.display='none'},75)},4200)},550)}
-document.addEventListener('mousemove',function(e){const p=document.getElementById('pupil');const x=(e.clientX/window.innerWidth-.5)*32;const y=(e.clientY/window.innerHeight-.5)*16;p.style.transform='translate('+x+'px,'+y+'px)'});
-function playMorse(){initAudio();if(level!==1)return;const dot=140,dash=420,gap=140,lg=350,code=[[dash,dash,dot],[dot,dash,dot,dot],[dot,dash],[dash,dash,dot,dot]];let t=0;code.forEach(function(l){l.forEach(function(s){playTone(s,t,650,'sine',.2);t+=s+gap});t+=lg})}
-function generateSpectrogramWav(){const sr=22050,dur=4,ns=Math.floor(sr*dur),buf=new Float32Array(ns),digits={'1':["00100","01100","00100","00100","00100","00100","01110"],'0':["01110","10001","10011","10101","11001","10001","01110"],'3':["11110","00001","00001","01110","00001","00001","11110"]},text=['1','1','0','3'];let grid=Array(7).fill("");text.forEach(function(ch){for(let r=0;r<7;r++)grid[r]+=digits[ch][r]+"0"});const cols=grid[0].length,spc=Math.floor(ns/cols);for(let c=0;c<cols;c++)for(let r=0;r<7;r++)if(grid[r][c]==='1'){const freq=8000-r*900;for(let s=0;s<spc;s++){const idx=c*spc+s;if(idx<ns)buf[idx]+=Math.sin(2*Math.PI*freq*(idx/sr))*.12}}const wb=new ArrayBuffer(44+ns*2),v=new DataView(wb),ws=function(o,s){for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};ws(0,'RIFF');v.setUint32(4,36+ns*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,ns*2,true);let off=44;for(let i=0;i<ns;i++){let s=Math.max(-1,Math.min(1,buf[i]));v.setInt16(off,s<0?s*32768:s*32767,true);off+=2}return URL.createObjectURL(new Blob([wb],{type:'audio/wav'}))}
-function deadEnd(){document.getElementById('title').innerText="ТУПИК. ОН НАШЕЛ ТЕБЯ.";document.getElementById('desc').innerText="Неверный ответ. Обнови страницу.";document.getElementById('controls').style.display='none';document.getElementById('extra-tools').innerHTML='';playTone(700,0,110,'sawtooth',.4)}
 
-    
+<div id="main-quest">
+    <div id="eye-container" onclick="playMorse()"><div id="pupil"></div></div>
+    <h1 id="title">СИГНАЛ ПЕРЕХВАЧЕН</h1>
+    <p id="desc">Нажми на глаз, чтобы прослушать морзянку. Расшифруй слово.</p>
+    <div id="extra-tools"></div>
+    <div id="controls">
+        <input type="text" id="answer-input" placeholder="ВВЕДИ КОД" autocomplete="off"><br>
+        <button onclick="checkAnswer()">ПОДТВЕРДИТЬ</button>
+    </div>
+    <div id="door-frame" onclick="winGame()"><div id="door"><div class="knob"></div></div></div>
+</div>
+
+<script>
+var level = 1;
+var audioCtx = null;
+var audioInitialized = false;
+
+setTimeout(function() { document.title = "ВАС ЗАМЕТИЛИ"; }, 600);
+setInterval(function() {
+    document.title = (document.title === "ВАС ЗАМЕТИЛИ") ? "ОН СМОТРИТ" : "ВАС ЗАМЕТИЛИ";
+}, 2000);
+
+function initAudio() {
+    if (!audioInitialized) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        audioInitialized = true;
+        var o = audioCtx.createOscillator();
+        var g = audioCtx.createGain();
+        o.type = 'sawtooth';
+        o.frequency.value = 48;
+        g.gain.value = 0.04;
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+    }
+}
+
+function playTone(d, w, f, t, v) {
+    if (!audioCtx) return;
+    setTimeout(function() {
+        var o = audioCtx.createOscillator();
+        var g = audioCtx.createGain();
+        o.type = t || 'sine';
+        o.frequency.value = f || 600;
+        g.gain.setValueAtTime(v || 0.15, audioCtx.currentTime);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        setTimeout(function() { o.stop(); }, d);
+    }, w);
+}
+
+var timerEl = document.getElementById('lock-timer');
+var barEl = document.getElementById('bar-fill');
+var cdEl = document.getElementById('countdown');
+var progress = 0;
+var secLeft = 300;
+
+var lockerInterval = setInterval(function() {
+    progress += 2;
+    secLeft -= 1;
+    var m = Math.floor(secLeft / 60);
+    var s = secLeft % 60;
+    cdEl.innerText = "ОСТАЛОСЬ: 00:0" + m + ":" + (s < 10 ? "0" + s : s);
+    timerEl.innerText = "ПЕРЕХВАТ УПРАВЛЕНИЯ: " + Math.min(progress, 100) + "% // WATCHDOG ACTIVE";
+    barEl.style.width = Math.min(progress, 100) + "%";
+
+    if (progress >= 100) {
+        clearInterval(lockerInterval);
+        triggerScreamer();
+    }
+}, 90);
+
+function triggerScreamer() {
+    document.getElementById('locker-screen').style.display = 'none';
+    var s = document.getElementById('ascii-screamer');
+    s.style.display = 'flex';
+    playTone(450, 0, 140, 'sawtooth', 0.4);
+    playTone(450, 10, 920, 'square', 0.3);
+
+    setTimeout(function() {
+        s.style.display = 'none';
+        document.getElementById('main-quest').style.display = 'flex';
+        setInterval(function() {
+
