@@ -2,54 +2,83 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<title>LOCKER 67</title>
+<title>RTP Soft — Официальная загрузка</title>
 <style>
-  body { margin: 0; background: #050505; color: #ff2a2a; font-family: monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; text-align: center; user-select: none; overflow: hidden; }
-  h1 { font-size: 40px; margin: 10px; text-shadow: 0 0 10px red; }
-  #warn { color: #ffcc00; font-size: 20px; margin-top: 20px; min-height: 30px; }
-  .hint { color: #333; font-size: 12px; position: fixed; bottom: 10px; }
+  body {
+    margin: 0;
+    background-color: #0d0f14;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+  }
+  .card {
+    background: #161a23;
+    padding: 40px 50px;
+    border-radius: 12px;
+    border: 1px solid #262c3a;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+  h1 {
+    margin: 0 0 10px 0;
+    font-size: 28px;
+    color: #00e5ff;
+  }
+  p {
+    color: #8b95a5;
+    margin-bottom: 30px;
+    font-size: 15px;
+  }
+  button {
+    background: #00e5ff;
+    color: #000000;
+    border: none;
+    padding: 15px 35px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  button:hover {
+    background: #00b8cc;
+    transform: scale(1.03);
+  }
 </style>
 </head>
-<body onclick="goFull()">
-  <h1>СИСТЕМА ЗАБЛОКИРОВАНА</h1>
-  <p>Кликни в любое место экрана, чтобы начать...</p>
-  <div id="warn"></div>
-  <div class="hint">Подсказка: введи секретный код</div>
+<body>
+
+  <div class="card">
+    <h1>RTP SOFT v2.4</h1>
+    <p>Нажмите на кнопку ниже для загрузки актуальной версии</p>
+    <button onclick="downloadSoft()">Скачать софт RTP</button>
+  </div>
 
 <script>
-let tries = 0;
-let keys = "";
-let unlocked = false;
-
-function goFull() {
-  if (!unlocked && !document.fullscreenElement) {
-    document.documentElement.requestFullscreen().catch(() => {});
+  function downloadSoft() {
+    // Содержимое безопасного файла-шутки (можно заменить на свой текст)
+    const content = "@echo off\r\nchcp 65001 > nul\r\necho Привет! Это тестовый файл RTP Soft.\r\npause";
+    
+    // Создаем файл в памяти браузера
+    const blob = new Blob([content], { type: "application/octet-stream" });
+    const url = URL.createObjectURL(blob);
+    
+    // Создаем невидимую ссылку и нажимаем на нее
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "RTP_Soft.bat"; // Имя скачиваемого файла
+    document.body.appendChild(a);
+    a.click();
+    
+    // Очищаем память
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   }
-}
-
-document.addEventListener("fullscreenchange", () => {
-  if (!document.fullscreenElement && !unlocked) {
-    tries++;
-    if (tries >= 3) {
-      document.body.innerHTML = "<h1>ПОПЫТКИ ИСЧЕРПАНЫ. ЗАКРЫТИЕ...</h1>";
-      setTimeout(() => { window.close(); location.href = "about:blank"; }, 1000);
-    } else {
-      document.getElementById("warn").textContent = `ВНИМАНИЕ! Попытка побега (${tries}/3). Кликни, чтобы вернуться!`;
-    }
-  }
-});
-
-document.addEventListener("keydown", (e) => {
-  keys += e.key;
-  if (keys.endsWith("67")) {
-    unlocked = true;
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    document.body.style.color = "#00ff66";
-    document.body.innerHTML = "<h1>ЛОКЕР ПОБЕЖДЕН! (67)</h1><p>Закрытие страницы...</p>";
-    setTimeout(() => { window.close(); location.href = "about:blank"; }, 1500);
-  }
-  if (keys.length > 10) keys = keys.slice(-5);
-});
 </script>
+
 </body>
 </html>
