@@ -111,13 +111,13 @@ button:hover,.dl:hover{background:#b00;color:#000}
 </div>
 <script>
 var lv=1,ac=null,ai=0,ok=0,yt=null;
+setTimeout(function(){document.getElementById('s1').style.display='none';document.getElementById('s2').style.display='flex';tn(350,0,880,'square',.35)},600);
+setTimeout(function(){document.getElementById('s2').style.display='none';document.getElementById('q').style.display='flex'},1200);
 window.onbeforeunload=function(e){if(!ok){e.preventDefault();e.returnValue="1";return"1"}};
 history.pushState(null,null,location.href);
 window.onpopstate=function(){if(!ok)history.go(1)};
 function initA(){if(!ai){var C=window.AudioContext||window.webkitAudioContext;ac=new C();ai=1}}
 function tn(d,w,f,t,v){if(!ac)return;setTimeout(function(){var o=ac.createOscillator(),g=ac.createGain();o.type=t||'sine';o.frequency.value=f||600;g.gain.setValueAtTime(v||.15,ac.currentTime);o.connect(g);g.connect(ac.destination);o.start();setTimeout(function(){o.stop()},d)},w)}
-setTimeout(function(){document.getElementById('s1').style.display='none';document.getElementById('s2').style.display='flex';tn(350,0,880,'square',.35)},600);
-setTimeout(function(){document.getElementById('s2').style.display='none';document.getElementById('q').style.display='flex'},1200);
 document.addEventListener('mousemove',function(e){var p=document.getElementById('pup');if(p)p.style.transform='translate('+((e.clientX/window.innerWidth-.5)*32)+'px,'+((e.clientY/window.innerHeight-.5)*16)+'px)'});
 function morse(){initA();if(lv!==1)return;var c=[[420,420,140],[140,420,140,140],[140,420],[420,420,140,140]],t=0;c.forEach(function(l){l.forEach(function(s){tn(s,t,650,'sine',.2);t+=s+140});t+=350})}
 function wav(){var sr=22050,ns=sr*4,rows=["001000001000011100111100","011000011000100010000010","001000001000100110000010","001000001000101010011100","001000001000110010000010","001000001000100010000010","011100011100011100111100"],spc=Math.floor(ns/24),wb=new ArrayBuffer(44+ns*2),v=new DataView(wb);function ws(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}ws(0,'RIFF');v.setUint32(4,36+ns*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,ns*2,true);for(var i=0;i<ns;i++){var c=Math.floor(i/spc),val=0;if(c<24)rows.forEach(function(r,idx){if(r.charAt(c)==='1')val+=Math.sin(2*Math.PI*(8000-idx*900)*(i/sr))*.12});var sm=Math.max(-1,Math.min(1,val));v.setInt16(44+i*2,sm<0?sm*32768:sm*32767,true)}return URL.createObjectURL(new Blob([wb],{type:'audio/wav'}))}
