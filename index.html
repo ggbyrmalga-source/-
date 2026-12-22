@@ -6,32 +6,22 @@
 <style>
 *{box-sizing:border-box;user-select:none}
 body{background:#000;color:#d00;font-family:monospace;margin:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.crt::before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.35) 50%),linear-gradient(90deg,rgba(255,0,0,.08),rgba(0,255,0,.02),rgba(0,0,255,.08));z-index:999;background-size:100% 3px,4px 100%;pointer-events:none}
-#locker-screen{position:fixed;inset:0;background:#120000;z-index:100;display:flex;flex-direction:column;justify-content:space-between;padding:25px;border:4px solid #b30000}
-.win-header{background:#b30000;color:#000;font-weight:bold;padding:8px 15px;display:flex;justify-content:space-between;font-size:16px}
-.win-body{display:flex;gap:30px;align-items:center;justify-content:center;flex:1;padding:20px}
-.skull-box{font-size:13px;line-height:13px;color:#d00;white-space:pre;border:2px solid #b30000;padding:15px;background:#080000}
-.win-info{max-width:460px;color:#f33;text-align:left}
-.win-info h2{margin-top:0;color:#fff;background:#800;padding:6px 12px;font-size:18px;letter-spacing:2px}
-.win-timer{font-size:32px;color:#fff;font-weight:bold;margin:15px 0;text-shadow:0 0 12px #f00}
-.win-footer{border-top:2px solid #b30000;padding-top:12px}
-.bar-wrap{width:100%;height:24px;border:2px solid #b30000;background:#000;margin-top:8px}
-#bar-fill{width:0%;height:100%;background:#d00}
-#ascii-screamer{position:fixed;inset:0;background:#000;color:#fff;z-index:200;display:none;align-items:center;justify-content:center;font-size:10px;line-height:8px;white-space:pre;text-align:center;animation:shake .08s infinite}
+.crt::before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.35) 50%),linear-gradient(90deg,rgba(255,0,0,.08),rgba(0,255,0,.02),rgba(0,255,0,.08));z-index:999;background-size:100% 3px,4px 100%;pointer-events:none}
+#locker-screen{position:fixed;inset:0;background:#1a0000;z-index:100;display:flex;flex-direction:column;justify-content:center;align-items:center;border:6px solid #f00;text-align:center;padding:20px}
+.locker-title{font-size:28px;color:#fff;background:#900;padding:10px 20px;border:2px solid #f00;animation:shake .1s infinite}
+.screamer-layer{position:fixed;inset:0;background:#000;color:#fff;z-index:200;display:none;align-items:center;justify-content:center;font-size:10px;line-height:9px;white-space:pre;text-align:center;animation:shake .06s infinite}
 #flash-year{position:fixed;inset:0;background:rgba(180,0,0,.15);color:#fff;font-size:120px;font-weight:bold;display:none;align-items:center;justify-content:center;z-index:50;pointer-events:none;letter-spacing:20px;text-shadow:0 0 30px #f00}
-#main-quest{display:none;flex-direction:column;align-items:center;text-align:center;max-width:550px;padding:20px;z-index:10}
-#eye-container{width:130px;height:65px;border:2px solid #b30000;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:25px;box-shadow:0 0 25px #600;animation:blink 4.5s infinite;cursor:pointer}
+#main-quest{display:none;flex-direction:column;align-items:center;text-align:center;max-width:600px;padding:20px;z-index:10}
+#eye-container{width:130px;height:65px;border:2px solid #b30000;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:20px;box-shadow:0 0 25px #600;animation:blink 4.5s infinite;cursor:pointer}
 #pupil{width:26px;height:26px;background:#f00;border-radius:50%;box-shadow:0 0 15px #f00}
-input{background:#0a0000;border:1px solid #b30000;color:#f00;padding:10px;font-family:inherit;font-size:16px;text-align:center;outline:none;margin-top:15px;width:220px}
+input{background:#0a0000;border:1px solid #b30000;color:#f00;padding:10px;font-family:inherit;font-size:16px;text-align:center;outline:none;margin-top:15px;width:240px}
 button,.dl-btn{display:inline-block;background:#1a0000;border:1px solid #b30000;color:#f33;padding:10px 18px;font-family:inherit;font-size:14px;cursor:pointer;margin-top:12px;text-decoration:none;transition:.2s}
 button:hover,.dl-btn:hover{background:#b30000;color:#000}
-#door-frame{display:none;width:140px;height:220px;border:3px solid #b30000;margin:20px auto;perspective:600px;background:#fff;box-shadow:0 0 30px #f00;cursor:pointer}
-#door{width:100%;height:100%;background:#100;transform-origin:left;transition:transform .8s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:15px}
-#door-frame:hover #door{transform:rotateY(-65deg)}
-.knob{width:10px;height:10px;background:#f00;border-radius:50%}
-#troll-screen{position:fixed;inset:0;background:#fff;color:#000;z-index:500;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:shake .06s infinite}
-#troll-art{font-size:9px;line-height:8px;white-space:pre;font-weight:bold;color:#000}
-#troll-text{font-size:36px;font-weight:900;color:#d00;margin-top:15px;text-transform:uppercase}
+#chess-board{display:none;background:#0a0000;border:2px solid #b30000;padding:12px;margin:10px 0;font-size:15px;line-height:20px;color:#fff;white-space:pre}
+#secret-pixel{position:fixed;top:0;left:0;width:25px;height:25px;z-index:300;cursor:pointer;display:none}
+#troll-screen{position:fixed;inset:0;background:#fff;color:#000;z-index:500;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow-y:auto}
+#troll-art{font-size:7px;line-height:6px;white-space:pre;font-weight:bold;color:#000;margin-bottom:10px}
+#troll-text{font-size:20px;font-weight:900;color:#d00;max-width:750px;line-height:1.4;animation:shake .08s infinite}
 @keyframes blink{0%,94%,98%,100%{transform:scaleY(1)}96%{transform:scaleY(.05)}}
 @keyframes shake{0%{transform:translate(3px,2px)}50%{transform:translate(-4px,-3px)}100%{transform:translate(2px,-2px)}}
 </style>
@@ -39,85 +29,70 @@ button:hover,.dl-btn:hover{background:#b30000;color:#000}
 <body class="crt" onclick="activateTraps()">
 
 <div id="flash-year">2004</div>
+<div id="secret-pixel" onclick="winGame()"></div>
 
 <div id="locker-screen">
-<div class="win-header"><span>SYSTEM // 013</span><span>(X)</span></div>
-<div class="win-body">
-<div class="skull-box">
-   .ed"""" """$$$$be.
- -"           ^""**$$$e.
-."                   '$$$c
-/                      "4$$b
-d  3                      $$$$
-$  *                   .$$$$$$
-.$  ^c           $$$$$e$$$$$$$$.
-d$L  4.         4$$$$$$$$$$$$$$b
-$$$$b ^ceeeee.  4$$ECL.F*$$$$$$$
-$$$$P d$$$$F $ $$$$$$$$$- $$$$$$
-3$$$F "$$$$b   $"$$$$$$$  $$$$*"
- $$P"  "$$b   .$ $$$$$...e$$
-  *c    ..    $$ 3$$$$$$$$$$eF
-    %ce""    $$$  $$$$$$$$$$*
-     *$e.    *** d$$$$$"L$$
-      $$$      4J$$$$$% $$$
-     $"'$=e....$*$$**$cz$$"
-     $  *=%4.$ L L$ P3$$$F
-     $   "%*ebJLzb$e$$$$$b
-      %..      4$$$$$$$$$$
-       $$$e   z$$$$$$$$$$
-        "*$c  "$$$$$$$P"
-          """*$$$$$$$"
-</div>
-<div class="win-info">
-<h2>ИНИЦИАЛИЗАЦИЯ // 013</h2>
-<p>Подготовка среды. Пожалуйста, не закрывайте окно.</p>
-<div class="win-timer" id="countdown">00:10</div>
-</div>
-</div>
-<div class="win-footer">
-<div id="lock-timer">ЗАГРУЗКА: 0%</div>
-<div class="bar-wrap"><div id="bar-fill"></div></div>
-</div>
+    <div class="locker-title">[!] СИСТЕМА ЗАБЛОКИРОВАНА // ВАС ЗАМЕТИЛИ [!]</div>
+    <p style="color:#f33;margin-top:20px">ВЫХОД ОТКЛЮЧЕН. ИДЕТ ИНИЦИАЛИЗАЦИЯ ИСПЫТАНИЙ...</p>
 </div>
 
-<div id="ascii-screamer">
-........................................................................
-......................::::::::::::::::::::::::::::......................
-.................::::::..........................::::::.................
-.............::::......................................::::.............
-..........:::..............................................:::..........
-........::....................................................::........
-......::...........@@@@@@@@....................@@@@@@@@.........::......
-.....::..........@@@@....@@@@................@@@@....@@@@........::.....
-....::..........@@@...@@...@@@..............@@@...@@...@@@........::....
-....::..........@@@...@@...@@@..............@@@...@@...@@@........::....
-....::...........@@@@....@@@@................@@@@....@@@@.........::....
-.....::............@@@@@@@@....................@@@@@@@@..........::.....
-.....::..........................................................::.....
-......::.........................::::::.........................::......
-.......::.......................::....::.......................::.......
-........::....................................................::........
-.........::.............::::::::::::::::::::::::.............::.........
-..........::..........:::......................:::..........::..........
-...........::........::..||||||||||||||||||||||..::........::...........
-............::.......::..||||||||||||||||||||||..::.......::............
-.............::.......::........................::.......::.............
-..............:::......::::..................::::......:::..............
-................::::......::::::::::::::::::::......::::................
-....................::::::....................::::::....................
-..........................::::::::::::::::::::..........................
+<div id="screamer-reaper" class="screamer-layer">
+             ...::::::::::::...
+          .::..              ..::.
+        .:                        :.
+       :      .::::.    .::::.      :
+      :      ::@@@@::  ::@@@@::      :        ||
+      :       '::::'    '::::'       :       //||
+       :            .::.            :       // ||
+        :.         ::  ::         .:       //  ||
+         '::.                  .::'       //   ||
+        ..::::::............::::::..     //    ||
+      .::    ::::::::::::::::::    ::.  //     ||
+     ::     ::  ::  ::  ::  ::     :: //      ||
+    ::      ::::::::::::::::::      ::/       ||
+   ::       ::  ::  ::  ::  ::       ::       ||
+  ::         ::::::::::::::::         ::      ||
+ ::                                    ::     ||
+</div>
+
+<div id="screamer-skull" class="screamer-layer">
+                 ...::::::::...
+              .::      ||      ::.
+            .:         ||         :.
+           :           ||           :
+          :     .::::. || .::::.     :
+         :     ::@@@@::||::@@@@::     :
+         :      '::::' || '::::'      :
+          :         .::||::.         :
+    =======:=======::==||==::=======:=======
+    =======:=======::==||==::=======:=======
+            :.         ||         .:
+             '::.  ||  ||  ||  .::'
+               ::  ||  ||  ||  ::
+               ::  ||  ||  ||  ::
+                '::::::||::::::'
+                       ||
 </div>
 
 <div id="main-quest">
-<div id="eye-container" onclick="playMorse()"><div id="pupil"></div></div>
-<h1 id="title">СИГНАЛ ПЕРЕХВАЧЕН</h1>
-<p id="desc">Нажми на глаз, чтобы прослушать морзянку. Расшифруй слово.</p>
-<div id="extra-tools"></div>
-<div id="controls">
-<input type="text" id="answer-input" placeholder="ВВЕДИ КОД" autocomplete="off"><br>
-<button onclick="checkAnswer()">ПОДТВЕРДИТЬ</button>
-</div>
-<div id="door-frame" onclick="winGame()"><div id="door"><div class="knob"></div></div></div>
+    <div id="eye-container" onclick="playMorse()"><div id="pupil"></div></div>
+    <h1 id="title">УРОВЕНЬ 1 // СИГНАЛ</h1>
+    <p id="desc">Нажми на глаз, чтобы прослушать морзянку. Расшифруй слово.</p>
+    <div id="chess-board">8 | . . . . . . . к
+7 | Л . . . . . п п
+6 | . . . . . . . .
+5 | . . . . . . . .
+4 | . . . . . . . .
+3 | . . . . . . . .
+2 | . . . . . . . .
+1 | . . . . . . . К
+  +----------------
+    a b c d e f g h</div>
+    <div id="extra-tools"></div>
+    <div id="controls">
+        <input type="text" id="answer-input" placeholder="ВВЕДИ ОТВЕТ" autocomplete="off"><br>
+        <button onclick="checkAnswer()">ПОДТВЕРДИТЬ</button>
+    </div>
 </div>
 
 <div id="troll-screen">
@@ -146,7 +121,7 @@ $$$$P d$$$$F $ $$$$$$$$$- $$$$$$
        .::--==++**##%%%@@@@@@@%#*+++*#%@@@@@@@%%%##**++==--::.
           ...::---===+++***###%%%%%%%%%###***+++===---::...
 </div>
-<div id="troll-text">ПОПАЛСЯ! ЪАЪАЪХХАХ</div>
+<div id="troll-text">поздравляю вы прошли все это мы рады за вас но ИДИ НА ХУЙ ХАХАХАХАХАХХАХАХАХАХА БРООО ТЫ ПОПАЛ НА САМЫЙ ТУПОЙ РЕКРОЛ ПОЗДРАВЛЯЮ ТЫ УГАДАЛ ВСЕ ЗАГАДКИ ПРАВДА ПРОСРАЛ ДНИ ЧАСЫ СЕКУНДЫ ДА ВСЕ БЛЯЯЯТЬ АЗАЗЗАЗАЗАХХА ЖИВИ С ЭТИМ</div>
 </div>
 
 <script>
@@ -183,3 +158,54 @@ function activateTraps() {
 }
 
 function initAudio() {
+    if (!audioInitialized) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        audioInitialized = true;
+        var o = audioCtx.createOscillator();
+        var g = audioCtx.createGain();
+        o.type = 'sawtooth';
+        o.frequency.value = 48;
+        g.gain.value = 0.04;
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+    }
+}
+
+function playTone(d, w, f, t, v) {
+    if (!audioCtx) return;
+    setTimeout(function() {
+        var o = audioCtx.createOscillator();
+        var g = audioCtx.createGain();
+        o.type = t || 'sine';
+        o.frequency.value = f || 600;
+        g.gain.setValueAtTime(v || 0.15, audioCtx.currentTime);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        setTimeout(function() { o.stop(); }, d);
+    }, w);
+}
+
+// Последовательность: Локер -> Скример Смерть -> Скример Череп с крестом -> Квест
+setTimeout(function() {
+    document.getElementById('locker-screen').style.display = 'none';
+    document.getElementById('screamer-reaper').style.display = 'flex';
+    playTone(300, 0, 130, 'sawtooth', 0.4);
+}, 1200);
+
+setTimeout(function() {
+    document.getElementById('screamer-reaper').style.display = 'none';
+    document.getElementById('screamer-skull').style.display = 'flex';
+    playTone(350, 0, 880, 'square', 0.35);
+}, 1650);
+
+setTimeout(function() {
+    document.getElementById('screamer-skull').style.display = 'none';
+    document.getElementById('main-quest').style.display = 'flex';
+}, 2100);
+
+document.addEventListener('mousemove', function(e) {
+    var p = document.getElementById('pupil');
+    if (p) {
