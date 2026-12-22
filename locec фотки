@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Загрузка...</title>
+<style>
+* { box-sizing: border-box; user-select: none; }
+body {
+    background-color: #000;
+    color: #b30000;
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.crt::before {
+    content: " ";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.08), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.08));
+    z-index: 999;
+    background-size: 100% 3px, 4px 100%;
+    pointer-events: none;
+}
+#locker-screen {
+    position: fixed;
+    inset: 0;
+    background: #050000;
+    z-index: 100;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #ff0000;
+    text-shadow: 0 0 5px #ff0000;
+}
+#hex-stream {
+    font-size: 12px;
+    opacity: 0.7;
+    height: 60%;
+    overflow: hidden;
+    word-break: break-all;
+    line-height: 1.2;
+}
+.locker-box {
+    border: 2px solid #ff0000;
+    padding: 15px;
+    background: #140000;
+    text-align: center;
+}
+#ascii-screamer {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    color: #fff;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    line-height: 8px;
+    white-space: pre;
+    text-align: center;
+    animation: shake 0.08s infinite;
+}
+#flash-year {
+    position: fixed;
+    inset: 0;
+    background: rgba(180, 0, 0, 0.15);
+    color: #fff;
+    font-size: 120px;
+    font-weight: bold;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    pointer-events: none;
+    letter-spacing: 20px;
+    text-shadow: 0 0 30px #ff0000;
+}
+#main-quest {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 550px;
+    padding: 20px;
+    z-index: 10;
+}
+#eye-container {
+    width: 130px;
+    height: 65px;
+    border: 2px solid #b30000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    box-shadow: 0 0 25px #660000;
+    animation: blink 4.5s infinite;
+    cursor: pointer;
+}
+#pupil {
+    width: 26px;
+    height: 26px;
+    background: #ff0000;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #ff0000;
+}
+input {
+    background: #0a0000;
+    border: 1px solid #b30000;
+    color: #ff0000;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+    margin-top: 15px;
+    width: 220px;
+}
+button, .dl-btn {
+    display: inline-block;
+    background: #1a0000;
+    border: 1px solid #b30000;
+    color: #ff3333;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 12px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+button:hover, .dl-btn:hover { background: #b30000; color: #000; }
+#door-frame {
+    display: none;
+    width: 140px;
+    height: 220px;
+    border: 3px solid #b30000;
+    margin: 20px auto;
+    perspective: 600px;
+    background: #fff;
+    box-shadow: 0 0 30px #ff0000;
+    cursor: pointer;
+}
+#door {
+    width: 100%;
+    height: 100%;
+    background: #110000;
+    transform-origin: left;
+    transition: transform 0.8s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 15px;
+}
+#door-frame:hover #door { transform: rotateY(-65deg); }
+.knob { width: 10px; height: 10px; background: #ff0000; border-radius: 50%; }
+@keyframes blink { 0%, 94%, 98%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.05); } }
+@keyframes shake { 0% { transform: translate(3px, 2px); } 50% { transform: translate(-4px, -3px); } 100% { transform: translate(2px, -2px); } }
+</style>
+</head>
+<body class="crt" onclick="initAudio()">
+
+<div id="flash-year">2004</div>
+
+<div id="locker-screen">
+    <div class="locker-box">
+        <h2>[!] СИСТЕМА ЗАБЛОКИРОВАНА // ОБЪЕКТ 013 [!]</h2>
+        <p>ОБНАРУЖЕНО ПОДКЛЮЧЕНИЕ. ВАС ЗАМЕТИЛИ. ПЕРЕХВАТ ДАННЫХ...</p>
+    </div>
+    <div id="hex-stream"></div>
+    <div class="locker-box">
+        <span id="lock-timer">ИНИЦИАЛИЗАЦИЯ ПРОТОКОЛА: 0%</span>
+    </div>
+</div>
+
+<div id="ascii-screamer">
+........................................................................
+......................::::::::::::::::::::::::::::......................
+.................::::::..........................::::::.................
+.............::::......................................::::.............
+..........:::..............................................:::..........
+........::....................................................::........
+......::...........@@@@@@@@....................@@@@@@@@.........::......
+.....::..........@@@@....@@@@................@@@@....@@@@........::.....
+....::..........@@@...@@...@@@..............@@@...@@...@@@........::....
+....::..........@@@...@@...@@@..............@@@...@@...@@@........::....
+....::...........@@@@....@@@@................@@@@....@@@@.........::....
+.....::............@@@@@@@@....................@@@@@@@@..........::.....
+.....::..........................................................::.....
+......::.........................::::::.........................::......
+.......::.......................::....::.......................::.......
+........::....................................................::........
+.........::.............::::::::::::::::::::::::.............::.........
+..........::..........:::......................:::..........::..........
+...........::........::..||||||||||||||||||||||..::........::...........
+............::.......::..||||||||||||||||||||||..::.......::............
+.............::.......::........................::.......::.............
+..............:::......::::..................::::......:::..............
+................::::......::::::::::::::::::::......::::................
+....................::::::....................::::::....................
+..........................::::::::::::::::::::..........................
+</div>
+
+<div id="main-quest">
+    <div id="eye-container" onclick="playMorse()"><div id="pupil"></div></div>
+    <h1 id="title">СИГНАЛ ПЕРЕХВАЧЕН</h1>
+    <p id="desc">Нажми на глаз, чтобы прослушать морзянку. Расшифруй слово.</p>
+    <div id="extra-tools"></div>
+    <div id="controls">
+        <input type="text" id="answer-input" placeholder="ВВЕДИ КОД" autocomplete="off">
+        <br>
+        <button onclick="checkAnswer()">ПОДТВЕРДИТЬ</button>
+    </div>
+    <div id="door-frame" onclick="winGame()"><div id="door"><div class="knob"></div></div></div>
+</div>
+
+<script>
+let level = 1;
+let audioCtx = null;
+let audioInitialized = false;
+
+setTimeout(() => { document.title = "ВАС ЗАМЕТИЛИ"; }, 800);
+setInterval(() => {
+    document.title = (document.title === "ВАС ЗАМЕТИЛИ") ? "ОН СМОТРИТ" : "ВАС ЗАМЕТИЛИ";
+}, 2500);
+
+function initAudio() {
+    if (!audioInitialized) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        audioInitialized = true;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.value = 48;
+        gain.gain.value = 0.04;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+    }
+}
+
+function playTone(duration, delay, freq = 600, type = 'sine', vol = 0.15) {
+    if (!audioCtx) return;
+    setTimeout(() => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        setTimeout(() => osc.stop(), duration);
+    }, delay);
+}
+
+const hexEl = document.getElementById('hex-stream');
+const timerEl = document.getElementById('lock-timer');
+let progress = 0;
+
+const lockerInterval = setInterval(() => {
+    let chunk = "";
+    for (let i = 0; i < 180; i++) {
+        chunk += Math.floor(Math.random() * 16).toString(16).toUpperCase() + " ";
+    }
+    hexEl.innerText = chunk + "\n" + hexEl.innerText;
+    progress += 4;
+    timerEl.innerText = "ВЗЛОМ ДОСТУПА: " + Math.min(progress, 100) + "% // IP ЗАФИКСИРОВАН";
+
+    if (progress >= 100) {
+        clearInterval(lockerInterval);
+        triggerScreamer();
+    }
+}, 120);
+
+function triggerScreamer() {
+    document.getElementById('locker-screen').style.display = 'none';
+    const screamer = document.getElementById('ascii-screamer');
+    screamer.style.display = 'flex';
+    playTone(450, 0, 140, 'sawtooth', 0.4);
+    playTone(450, 10, 920, 'square', 0.3);
+
+    setTimeout(() => {
+        screamer.style.display = 'none';
+        document.getElementById('main-quest').style.display = 'flex';
+        setInterval(() => {
+            const flash = document.getElementById('flash-year');
+            flash.style.display = 'flex';
+            setTimeout(() => { flash.style.display = 'none'; }, 75);
+        }, 4200);
+    }, 550);
+}
+
+document.addEventListener('mousemove', (e) => {
+    const pupil = document.getElementById('pupil');
+    const x = (e.clientX / window.innerWidth - 0.5) * 32;
+    const y = (e.clientY / window.innerHeight - 0.5) * 16;
+    pupil.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+function playMorse() {
+    initAudio();
+    if (level !== 1) return;
+    const dot = 140, dash = 420, gap = 140, letterGap = 350;
+    const code = [
+        [dash, dash, dot],
+        [dot, dash, dot, dot],
+        [dot, dash],
+        [dash, dash, dot, dot]
+    ];
+    let t = 0;
+    code.forEach(letter => {
+        letter.forEach(sym => {
+            playTone(sym, t, 650, 'sine', 0.2);
+            t += sym + gap;
