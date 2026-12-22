@@ -7,16 +7,16 @@
 *{box-sizing:border-box;user-select:none}
 body{background:#000;color:#d00;font-family:monospace;margin:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .crt::before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.35) 50%),linear-gradient(90deg,rgba(255,0,0,.08),rgba(0,255,0,.02),rgba(0,0,255,.08));z-index:999;background-size:100% 3px,4px 100%;pointer-events:none}
-#locker-screen{position:fixed;inset:0;background:#1a0000;z-index:100;display:flex;flex-direction:column;justify-content:space-between;padding:25px;border:6px solid #f00}
-.win-header{background:#f00;color:#000;font-weight:bold;padding:8px 15px;display:flex;justify-content:space-between;font-size:16px}
-.win-body{display:flex;gap:25px;align-items:center;justify-content:center;flex:1;padding:20px}
-.skull-box{font-size:13px;line-height:13px;color:#f00;white-space:pre;border:2px solid #f00;padding:15px;background:#0a0000}
-.win-info{max-width:500px;color:#f33;text-align:left}
-.win-info h2{margin-top:0;color:#fff;background:#900;padding:5px 10px;font-size:18px}
-.win-timer{font-size:28px;color:#fff;font-weight:bold;margin:15px 0;text-shadow:0 0 10px #f00}
-.win-footer{border-top:2px solid #f00;padding-top:12px}
-.bar-wrap{width:100%;height:24px;border:2px solid #f00;background:#000;margin-top:8px}
-#bar-fill{width:0%;height:100%;background:#f00}
+#locker-screen{position:fixed;inset:0;background:#120000;z-index:100;display:flex;flex-direction:column;justify-content:space-between;padding:25px;border:4px solid #b30000}
+.win-header{background:#b30000;color:#000;font-weight:bold;padding:8px 15px;display:flex;justify-content:space-between;font-size:16px}
+.win-body{display:flex;gap:30px;align-items:center;justify-content:center;flex:1;padding:20px}
+.skull-box{font-size:13px;line-height:13px;color:#d00;white-space:pre;border:2px solid #b30000;padding:15px;background:#080000}
+.win-info{max-width:460px;color:#f33;text-align:left}
+.win-info h2{margin-top:0;color:#fff;background:#800;padding:6px 12px;font-size:18px;letter-spacing:2px}
+.win-timer{font-size:32px;color:#fff;font-weight:bold;margin:15px 0;text-shadow:0 0 12px #f00}
+.win-footer{border-top:2px solid #b30000;padding-top:12px}
+.bar-wrap{width:100%;height:24px;border:2px solid #b30000;background:#000;margin-top:8px}
+#bar-fill{width:0%;height:100%;background:#d00}
 #ascii-screamer{position:fixed;inset:0;background:#000;color:#fff;z-index:200;display:none;align-items:center;justify-content:center;font-size:10px;line-height:8px;white-space:pre;text-align:center;animation:shake .08s infinite}
 #flash-year{position:fixed;inset:0;background:rgba(180,0,0,.15);color:#fff;font-size:120px;font-weight:bold;display:none;align-items:center;justify-content:center;z-index:50;pointer-events:none;letter-spacing:20px;text-shadow:0 0 30px #f00}
 #main-quest{display:none;flex-direction:column;align-items:center;text-align:center;max-width:550px;padding:20px;z-index:10}
@@ -37,9 +37,11 @@ button:hover,.dl-btn:hover{background:#b30000;color:#000}
 </style>
 </head>
 <body class="crt" onclick="activateTraps()">
+
 <div id="flash-year">2004</div>
+
 <div id="locker-screen">
-<div class="win-header"><span>WINDOWS BOOT LOCK // MBR_013</span><span>[X] БЛОКИРОВКА АКТИВНА</span></div>
+<div class="win-header"><span>SYSTEM // 013</span><span>(X)</span></div>
 <div class="win-body">
 <div class="skull-box">
    .ed"""" """$$$$be.
@@ -67,17 +69,17 @@ $$$$P d$$$$F $ $$$$$$$$$- $$$$$$
           """*$$$$$$$"
 </div>
 <div class="win-info">
-<h2>ВАША СИСТЕМА ЗАБЛОКИРОВАНА</h2>
-<p>Выход из окна отключен. Идет принудительный перехват...</p>
-<p>WATCHDOG: АКТИВЕН | КЛАВИАТУРА: ПЕРЕХВАЧЕНА</p>
-<div class="win-timer" id="countdown">ОСТАЛОСЬ: 00:00:10</div>
+<h2>ИНИЦИАЛИЗАЦИЯ // 013</h2>
+<p>Подготовка среды. Пожалуйста, не закрывайте окно.</p>
+<div class="win-timer" id="countdown">00:10</div>
 </div>
 </div>
 <div class="win-footer">
-<div id="lock-timer">ПЕРЕХВАТ УПРАВЛЕНИЯ: 0%</div>
+<div id="lock-timer">ЗАГРУЗКА: 0%</div>
 <div class="bar-wrap"><div id="bar-fill"></div></div>
 </div>
 </div>
+
 <div id="ascii-screamer">
 ........................................................................
 ......................::::::::::::::::::::::::::::......................
@@ -105,14 +107,19 @@ $$$$P d$$$$F $ $$$$$$$$$- $$$$$$
 ....................::::::....................::::::....................
 ..........................::::::::::::::::::::..........................
 </div>
+
 <div id="main-quest">
 <div id="eye-container" onclick="playMorse()"><div id="pupil"></div></div>
 <h1 id="title">СИГНАЛ ПЕРЕХВАЧЕН</h1>
 <p id="desc">Нажми на глаз, чтобы прослушать морзянку. Расшифруй слово.</p>
 <div id="extra-tools"></div>
-<div id="controls"><input type="text" id="answer-input" placeholder="ВВЕДИ КОД" autocomplete="off"><br><button onclick="checkAnswer()">ПОДТВЕРДИТЬ</button></div>
+<div id="controls">
+<input type="text" id="answer-input" placeholder="ВВЕДИ КОД" autocomplete="off"><br>
+<button onclick="checkAnswer()">ПОДТВЕРДИТЬ</button>
+</div>
 <div id="door-frame" onclick="winGame()"><div id="door"><div class="knob"></div></div></div>
 </div>
+
 <div id="troll-screen">
 <div id="troll-art">
           ...::---===+++***###%%%@@@%%%###***+++===---::...
@@ -141,11 +148,38 @@ $$$$P d$$$$F $ $$$$$$$$$- $$$$$$
 </div>
 <div id="troll-text">ПОПАЛСЯ! ЪАЪАЪХХАХ</div>
 </div>
+
 <script>
-var level=1,audioCtx=null,audioInitialized=false,allowClose=false;
-window.onbeforeunload=function(e){if(!allowClose){e.preventDefault();e.returnValue="ВЫ НЕ МОЖЕТЕ ВЫЙТИ.";return"ВЫ НЕ МОЖЕТЕ ВЫЙТИ."}};
-history.pushState(null,null,location.href);
-window.onpopstate=function(){if(!allowClose)history.go(1)};
-setTimeout(function(){document.title="ВАС ЗАМЕТИЛИ"},300);
-setInterval(function(){if(!allowClose)document.title=(document.title==="ВАС ЗАМЕТИЛИ")?"ОН СМОТРИТ":"ВАС ЗАМЕТИЛИ"},1500);
-function activateTraps(){if(!allowClose&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});initAudio()}
+var level = 1;
+var audioCtx = null;
+var audioInitialized = false;
+var allowClose = false;
+
+window.onbeforeunload = function(e) {
+    if (!allowClose) {
+        e.preventDefault();
+        e.returnValue = "ВЫ НЕ МОЖЕТЕ ВЫЙТИ.";
+        return "ВЫ НЕ МОЖЕТЕ ВЫЙТИ.";
+    }
+};
+
+history.pushState(null, null, location.href);
+window.onpopstate = function() {
+    if (!allowClose) history.go(1);
+};
+
+setTimeout(function() { document.title = "ВАС ЗАМЕТИЛИ"; }, 300);
+setInterval(function() {
+    if (!allowClose) {
+        document.title = (document.title === "ВАС ЗАМЕТИЛИ") ? "ОН СМОТРИТ" : "ВАС ЗАМЕТИЛИ";
+    }
+}, 1500);
+
+function activateTraps() {
+    if (!allowClose && document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(function(){});
+    }
+    initAudio();
+}
+
+function initAudio() {
