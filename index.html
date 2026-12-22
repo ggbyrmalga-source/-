@@ -1,205 +1,55 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<title>ВАС ЗАМЕТИЛИ</title>
+<meta charset="UTF-8">
+<title>LOCKER 67</title>
 <style>
-*{box-sizing:border-box;user-select:none}
-body{background:#000;color:#d00;font-family:monospace;margin:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
-#fake-cursor{position:fixed;width:22px;height:22px;border:2px solid #f00;border-radius:50%;pointer-events:none;z-index:9999;display:none;box-shadow:0 0 10px #f00;transform:translate(-50%,-50%)}
-#fake-cursor::after{content:"";position:absolute;inset:7px;background:#fff;border-radius:50%}
-#locker{position:fixed;inset:0;background:#140000;z-index:300;display:flex;flex-direction:column;justify-content:space-between;padding:25px;border:6px solid #f00;text-align:center}
-.l-top{background:#f00;color:#000;font-weight:bold;padding:10px;font-size:18px;letter-spacing:2px}
-.l-mid{max-width:650px;margin:0 auto;color:#ff4444;line-height:1.5}
-.l-mid h1{color:#fff;background:#800;padding:10px;font-size:24px;border:2px solid #f00;animation:sh .1s infinite}
-.tg-box{background:#090000;border:2px dashed #f00;padding:15px;margin:15px 0;color:#fff;font-size:16px}
-.l-bot{color:#777;font-size:12px;border-top:1px solid #600;padding-top:10px}
-.sc{position:fixed;inset:0;background:#000;color:#fff;z-index:200;display:none;align-items:center;justify-content:center;font-size:8px;line-height:7px;white-space:pre;animation:sh .05s infinite}
-#fy{position:fixed;inset:0;background:rgba(180,0,0,.18);color:#fff;font-size:120px;font-weight:bold;display:none;align-items:center;justify-content:center;z-index:50;pointer-events:none;letter-spacing:20px}
-#q{display:none;flex-direction:column;align-items:center;text-align:center;max-width:620px;padding:20px;z-index:10}
-#eye{width:130px;height:65px;border:2px solid #b00;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:20px;box-shadow:0 0 25px #600;cursor:pointer}
-#pup{width:26px;height:26px;background:#f00;border-radius:50%}
-input{background:#0a0000;border:1px solid #b00;color:#f00;padding:10px;font-family:inherit;font-size:16px;text-align:center;outline:none;margin-top:15px;width:240px}
-button,.dl{display:inline-block;background:#1a0000;border:1px solid #b00;color:#f33;padding:10px 18px;font-family:inherit;font-size:14px;cursor:pointer;margin-top:12px;text-decoration:none}
-button:hover,.dl:hover{background:#b00;color:#000}
-#cb{display:none;background:#0a0000;border:2px solid #b00;padding:12px;margin:10px 0;font-size:14px;line-height:18px;color:#fff;white-space:pre}
-#tr{position:fixed;inset:0;background:#fff;color:#000;z-index:500;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
-#ta{font-size:7px;line-height:6px;white-space:pre;font-weight:bold;margin-bottom:15px}
-#tt{font-size:20px;font-weight:900;color:#d00;max-width:750px;line-height:1.4;animation:sh .08s infinite}
-@keyframes sh{0%{transform:translate(3px,2px)}50%{transform:translate(-4px,-3px)}100%{transform:translate(2px,-2px)}}
+  body { margin: 0; background: #050505; color: #ff2a2a; font-family: monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; text-align: center; user-select: none; overflow: hidden; }
+  h1 { font-size: 40px; margin: 10px; text-shadow: 0 0 10px red; }
+  #warn { color: #ffcc00; font-size: 20px; margin-top: 20px; min-height: 30px; }
+  .hint { color: #333; font-size: 12px; position: fixed; bottom: 10px; }
 </style>
 </head>
-<body onclick="grabMouse()" oncontextmenu="return false">
-<div id="fake-cursor"></div>
-<div id="fy">2004</div>
-<div id="locker">
-<div class="l-top">[!] CRITICAL SYSTEM LOCK // МЫШЬ ЗАХВАЧЕНА // ОБЪЕКТ 013 [!]</div>
-<div class="l-mid">
-<h1>ВАШ ДОСТУП ЗАБЛОКИРОВАН</h1>
-<p>Курсор привязан к сектору. Попытка закрыть вкладку или обновить страницу заблокирована.</p>
-<div class="tg-box">Чтобы получить ключ снятия блокировки, напишите оператору:<br><b style="color:#f00;font-size:20px">@entity_013_help</b><br><span style="font-size:12px;color:#aaa">(Кликните по экрану для активации ввода)</span></div>
-<p id="lock-status" style="color:#fff">СТАТУС: ОЖИДАНИЕ КОДА РАЗБЛОКИРОВКИ...</p>
-</div>
-<div class="l-bot">WATCHDOG_013 // POINTER_LOCK: ACTIVE // НЕ ПЫТАЙТЕСЬ ВЫЙТИ</div>
-</div>
-<div id="s1" class="sc">
-                  ...:::::::::::::::::::::...
-              .::::::.....................::::::.
-           .:::.................................:::.
-         .::.......................................::.
-        ::...........:::::::::::::::::::::...........::         /|
-       ::.........:::.....................:::.........::       //|
-      ::........::...........................::........::     // |
-      ::.......::.....@@@@@@@.....@@@@@@@.....::.......::    //  |
-      ::.......::....@@@@@@@@@...@@@@@@@@@....::.......::   //   |
-      ::.......::....@@@@#@@@@...@@@@#@@@@....::.......::  //    |
-      ::.......::.....@@@@@@@.....@@@@@@@.....::.......:: //     |
-      ::........::............:::............::........:://      |
-      ::.........::..........:::::..........::.........://       |
-       ::.........:::........:::::........:::.........:/|        |
-        ::..........::::...............::::..........:: |        |
-         .::...........::::::.....::::::...........::.  |        |
-           .:::..........:::::::::::::..........:::.    |        |
-              .:::::....:::::::::::::::....:::::.       |        |
-                  '':::::::::::::::::::::::''           |        |
-</div>
-<div id="s2" class="sc">
-                      ...:::::::::::::...
-                   .:::       ||||       :::.
-                 .::          ||||          ::.
-                ::            ||||            ::
-               ::     .::::::.||||.::::::.     ::
-              ::     ::@@@@@@:||||:@@@@@@::     ::
-              ::     ::@@##@@:||||:@@##@@::     ::
-              ::      '::::::'||||'::::::'      ::
-               ::          .::||||::.          ::
-      ==========::========::==||||==::========::==========
-      ==========::========::==||||==::========::==========
-                ::            ||||            ::
-                 .::   ||||   ||||   ||||   ::.
-                   '::.||||...||||...||||.::'
-                      '::..   ||||   ..::'
-                         '::::||||::::'
-                              ||||
-</div>
-<div id="q">
-<div id="bg" style="font-size:12px;color:#777;letter-spacing:3px;margin-bottom:8px">УРОВЕНЬ 1 / 66</div>
-<div id="eye" onclick="morse()"><div id="pup"></div></div>
-<h1 id="ti">СИГНАЛ МОРЗЕ</h1>
-<p id="de">Нажми на глаз, чтобы прослушать сигнал. Расшифруй слово.</p>
-<div id="cb">8 | . . . . . . . к
-7 | Л . . . . . п п
-6 | . . . . . . . .
-5 | . . . . . . . .
-4 | . . . . . . . .
-3 | . . . . . . . .
-2 | . . . . . . . .
-1 | . . . . . . . К
-  +----------------
-    a b c d e f g h</div>
-<div id="ex"></div>
-<div id="ct"><input id="in" placeholder="ОТВЕТ" autocomplete="off"><br><button onclick="chk()">ПОДТВЕРДИТЬ</button></div>
-</div>
-<div id="tr">
-<div id="ta">
-          ...::---===+++***###%%%@@@%%%###***+++===---::...
-       .::--==++**##%%%@@@@@@@@@@@@@@@@@@@@@%%%##**++==--::.
-     .:-=+*#%@@@@@@%#*+=-:..           ..:-=+*#%@@@@@@%#*+=-:.
-    .-+*#@@@@%#+-:.                             .:-+#%@@@@#*+-.
-   .=*%@@@%+-        ..:--==++***#***++==--:..        -+%@@@%*=.
-  .+%@@@#-      .:=+*#%@@@@@@@@@@@@@@@@@@@@@%#*+=:.      -#@@@%+.
-  =%@@%=     .-+#@@@@%#*+=-::.........::-=+*#%@@@@#+-     =%@@%=
- :#@@%:    .=#@@@#+-:.                       .:-+#@@@#=.    :%@@#:
- *@@%:    :*@@%+:     ..:--==++*****++==--:..     :+%@@*:    :%@@*
- #@@*    .#@@*.    :=*#%@@@@@@@@@@@@@@@@@@@%#*=:.   .*@@#.    *@@#
- @@@=    +@@*    .+%@@@@%#*+=-:::::::-=+*#%@@@@%+.   *@@+     =@@@
- @@@-   .@@@:   .#@@@#+-:                 :-+#@@@#.  :@@@.    -@@@
- @@@=   .@@@:   *@@#-   .=*#%@@@@@@@@@#%*=.   -#@@*  :@@@.    =@@@
- #@@*    #@@+  :@@%:   -#@@@@%#*+===+*#%@@@#-  :%@@: +@@#     *@@#
- *@@%:   :%@@- *@@*   :%@@%+:           :+%@@%: *@@* -@@%:   :%@@*
- :#@@%:   =%@@+#@@=   *@@#:   .:-=+=-:.   :#@@* =@@#+@@%=   :%@@#:
-  =%@@%=   -*@@@@@:  .@@@=   :*@@@@@@@*:   =@@@. :@@@@@*-   =%@@%=
-  .+%@@@#-   :=*#@:  .@@@+   +@@@@@@@@@+   +@@@. :@#*=:.  -#@@@%+.
-   .=*%@@@%+-    ..   #@@#   :*@@@@@@@*:   #@@#   ..    -+%@@@%*=.
-    .-+*#@@@@%#+-:.   :%@@*.   .:-=+=-:.  .*@@%:   .:-+#%@@@@#*+-.
-     .:-=+*#%@@@@@@%#*++%@@%+:         :+%@@%++*#%@@@@@@%#*+=-:.
-       .::--==++**##%%%@@@@@@@%#*+++*#%@@@@@@@%%%##**++==--::.
-          ...::---===+++***###%%%%%%%%%###***+++===---::...
-</div>
-<div id="tt">поздравляю вы прошли все загадки только одно но ХАХАХАХАХА ТЫ ПРОЕБАЛ ЦЕЛЫЕ ЧАСЫ ИЛИ СКОЛЬКО ТАМ НЕЗНАЮ ЗАЗАЗАЗАХАХХА ТЕПЕРЬ ЖИВИ С ЭТИМ АХХАХА</div>
-</div>
+<body onclick="goFull()">
+  <h1>СИСТЕМА ЗАБЛОКИРОВАНА</h1>
+  <p>Кликни в любое место экрана, чтобы начать...</p>
+  <div id="warn"></div>
+  <div class="hint">Подсказка: введи секретный код</div>
+
 <script>
-var lv=1,ac=null,ai=0,ok=0,yt=null,locked=1,keyBuf="",fx=window.innerWidth/2,fy=window.innerHeight/2;
-window.onbeforeunload=function(e){if(!ok){e.preventDefault();e.returnValue="1";return"1"}};
-history.pushState(null,null,location.href);
-window.onpopstate=function(){if(!ok)history.go(1)};
-function initA(){if(!ai){var C=window.AudioContext||window.webkitAudioContext;ac=new C();ai=1}}
-function tn(d,w,f,t,v){if(!ac)return;setTimeout(function(){var o=ac.createOscillator(),g=ac.createGain();o.type=t||'sine';o.frequency.value=f||600;g.gain.setValueAtTime(v||.15,ac.currentTime);o.connect(g);g.connect(ac.destination);o.start();setTimeout(function(){o.stop()},d)},w)}
+let tries = 0;
+let keys = "";
+let unlocked = false;
 
-function grabMouse(){
-    initA();
-    if(locked){
-        if(document.documentElement.requestFullscreen&&!document.fullscreenElement){
-            document.documentElement.requestFullscreen().catch(function(){});
-        }
-        if(document.body.requestPointerLock){
-            document.body.requestPointerLock();
-        }
-    }
+function goFull() {
+  if (!unlocked && !document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  }
 }
 
-document.addEventListener('pointerlockchange',function(){
-    var fc=document.getElementById('fake-cursor');
-    if(document.pointerLockElement===document.body&&locked){
-        fc.style.display='block';
-    }else{
-        fc.style.display='none';
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement && !unlocked) {
+    tries++;
+    if (tries >= 3) {
+      document.body.innerHTML = "<h1>ПОПЫТКИ ИСЧЕРПАНЫ. ЗАКРЫТИЕ...</h1>";
+      setTimeout(() => { window.close(); location.href = "about:blank"; }, 1000);
+    } else {
+      document.getElementById("warn").textContent = `ВНИМАНИЕ! Попытка побега (${tries}/3). Кликни, чтобы вернуться!`;
     }
+  }
 });
 
-document.addEventListener('mousemove',function(e){
-    if(locked&&document.pointerLockElement===document.body){
-        fx=Math.max(15,Math.min(window.innerWidth-15,fx+e.movementX));
-        fy=Math.max(15,Math.min(window.innerHeight-15,fy+e.movementY));
-        var fc=document.getElementById('fake-cursor');
-        fc.style.left=fx+'px';
-        fc.style.top=fy+'px';
-    }
-    var p=document.getElementById('pup');
-    if(p)p.style.transform='translate('+((e.clientX/window.innerWidth-.5)*32)+'px,'+((e.clientY/window.innerHeight-.5)*16)+'px)';
+document.addEventListener("keydown", (e) => {
+  keys += e.key;
+  if (keys.endsWith("67")) {
+    unlocked = true;
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    document.body.style.color = "#00ff66";
+    document.body.innerHTML = "<h1>ЛОКЕР ПОБЕЖДЕН! (67)</h1><p>Закрытие страницы...</p>";
+    setTimeout(() => { window.close(); location.href = "about:blank"; }, 1500);
+  }
+  if (keys.length > 10) keys = keys.slice(-5);
 });
-
-document.addEventListener('keydown',function(e){
-    if(!ok&&(e.key==='F12'||e.key==='F11'||e.ctrlKey||e.altKey)){
-        e.preventDefault();
-    }
-    if(locked){
-        keyBuf+=e.key;
-        if(keyBuf.length>10)keyBuf=keyBuf.slice(-10);
-        if(keyBuf.indexOf('67')!==-1){
-            breakLocker();
-        }
-    }
-});
-
-function breakLocker(){
-    locked=0;
-    document.getElementById('fake-cursor').style.display='none';
-    if(document.exitPointerLock)document.exitPointerLock();
-    document.getElementById('locker').style.display='none';
-    document.getElementById('s1').style.display='flex';
-    tn(300,0,130,'sawtooth',.4);
-    setTimeout(function(){document.getElementById('s1').style.display='none';document.getElementById('s2').style.display='flex';tn(350,0,880,'square',.35)},600);
-    setTimeout(function(){document.getElementById('s2').style.display='none';document.getElementById('q').style.display='flex'},1200);
-}
-
-function morse(){initA();if(lv!==1)return;var seq="420,420,140,0,140,420,140,140,0,140,420,0,420,420,140,140".split(","),t=0;seq.forEach(function(s){var ms=Number(s);if(ms===0){t+=350}else{tn(ms,t,650,'sine',.2);t+=ms+140}})}
-function wav(){var sr=22050,ns=sr*4,rows="001000001000011100111100|011000011000100010000010|001000001000100110000010|001000001000101010011100|001000001000110010000010|001000001000100010000010|011100011100011100111100".split("|"),spc=Math.floor(ns/24),wb=new ArrayBuffer(44+ns*2),v=new DataView(wb);function ws(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}ws(0,'RIFF');v.setUint32(4,36+ns*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,ns*2,true);for(var i=0;i<ns;i++){var c=Math.floor(i/spc),val=0;if(c<24)rows.forEach(function(r,idx){if(r.charAt(c)==='1')val+=Math.sin(2*Math.PI*(8000-idx*900)*(i/sr))*.12});var sm=Math.max(-1,Math.min(1,val));v.setInt16(44+i*2,sm<0?sm*32768:sm*32767,true)}return URL.createObjectURL(new Blob(new Array(wb),{type:'audio/wav'}))}
-var raw="25-Й КАДР;Какой год мелькает в помехах?;2004|ЦЕЗАРЬ +3;Расшифруй ХЗРЮ;ТЕНЬ|БИНАРНЫЙ;00001101 в десятичной;13|ЗЕРКАЛО;Наоборот АТАНОС;СОНАТА|РИМЛЯНЕ;Число DCLXVI;666|РЯД;2 4 8 16 32 ?;64|АНАГРАММА;К О Р П И З Р;ПРИЗРАК|ASCII;Буква под кодом 65;A|ЛОГИКА;У отца Мэри 5 дочерей Чача Чече Чичи Чочо Кто 5-я;МЭРИ|АТБАШ;Зеркальный алфавит ЭХО;ДЛС|ВРЕМЯ;Минут в 3.5 часах;210|СЧЕТ;13 * 13 - 3 = ?;166|ФИБОНАЧЧИ;1 1 2 3 5 8 13 ?;21|РЕВЕРС;Наоборот АДМОК;КОМДА|РАСКЛАДКА;По-русски RHBK;КРИЛ|СТЕПЕНЬ;2 в 10-й степени;1024|АЛФАВИТ;Номер буквы Ё;7|ЗАГАДКА;Без рук без ног а рисовать умеет;МОРОЗ|СВЕЧИ;Горело 7 свечей 2 погасли Сколько осталось свечей;2|КУБ;Сколько граней у куба;6|ЦЕЗАРЬ +1;Сдвиг +1 СФНБ;РУНА|ДВОИЧНЫЙ;11111 в десятичной;31|ДОСКА;Клеток на шахматной доске;64|ГОД;Дней в високосном году;366|ЦИФРА 9;Сколько раз цифра 9 от 1 до 100;20|СЛОВО;Т С М Е Р Ь;СМЕРТЬ|ХИМИЯ;Номер золота Au;79|ПЛАНЕТА;Какая по счету от Солнца Сатурн;6|УГЛЫ;Сумма углов треугольника;180|РЕВЕРС 2;Наоборот ЛАТРОП;ПОРТАЛ|ЦЕЗАРЬ -2;Сдвиг -2 МПГП;ОСИНА|ЛОГИКА 2;Принадлежит тебе но другие используют чаще;ИМЯ|РЯД 2;100 91 82 73 ?;64|БИНАРНЫЙ 2;42 в двоичной системе;101010|РИМЛЯНЕ 2;1999 римскими;MCMXCIX|ЗАГАДКА 2;Что можно увидеть с закрытыми глазами;СОН|КОРНИ;Корень 144 + корень 81;21|РАСКЛАДКА 2;По-русски CTVN;СЕМЬ|КВАДРАТЫ;1 4 9 16 25 36 ?;49|ПЕРЕВЕРТЫШ;Становится больше вверх ногами;6|СЛОВО 2;К О Н С Е Ц;КОНЕЦ|СЕКУНДЫ;Секунд в 1 часе;3600|АПЕЛЬСИНЫ;2 отца и 2 сына нашли 3 апельсина По сколько каждому;1|ЦЕЗАРЬ +2;Сдвиг +2 ВФГК;АСБЗ|ПЕШКИ;Сколько пешек у одного игрока в начале;8|БИНАРНЫЙ 3;1000000 в десятичной;64|РЕВЕРС 3;Наоборот ТИБАРИБАЛ;ЛАБИРИНТ|МЕСЯЦЫ;Сколько месяцев имеют 28 дней;12|МАТЕМАТИКА;7 * 8 + 10 = ?;66|ЗАГАДКА 3;Идет не двигаясь с места;ВРЕМЯ|СТЕПЕНЬ 2;3 в 4-й степени;81|РАСКЛАДКА 3;По-русски D_JL;ВХОД|СЛОВО 3;З А Г Д А К А;ЗАГАДКА|РЯД 3;3 6 12 24 48 ?;96|ЯМА;Чем больше берешь тем больше становится;ЯМА|РИМЛЯНЕ 3;444 римскими;CDXLIV|БИНАРНЫЙ 4;10110 в десятичной;22|РЕВЕРС 4;Наоборот ЛАНИФ;ФИНАЛ|ЧИСЛО;1000 - 334 = ?;666|ЗАГАДКА 4;Всегда во рту а не проглотишь;ЯЗЫК|РЯД 4;11 22 33 44 55 ?;66|КЛЮЧ;Напиши ДАЛЬШЕ чтобы открыть финальный замок;ДАЛЬШЕ".split("|");
-function dead(){document.getElementById('ti').innerText="ТУПИК. ТЫ ОШИБСЯ.";document.getElementById('de').innerText="Неверный ответ. Обнови страницу.";document.getElementById('ct').style.display='none';document.getElementById('cb').style.display='none';document.getElementById('ex').innerHTML='';tn(700,0,110,'sawtooth',.4)}
-function chk(){initA();var v=document.getElementById('in').value.trim().toUpperCase();document.getElementById('in').value='';if(lv===1){if(v==='ГЛАЗ'||v==='EYE'){lv=2;document.getElementById('bg').innerText="УРОВЕНЬ 2 / 66";document.getElementById('ti').innerText="ШАХМАТЫ";document.getElementById('de').innerText="Ход белых. Мат в 1 ход.";document.getElementById('cb').style.display='block'}else dead()}else if(lv===2){if(v==='ЛА8'||v==='ЛА8#'||v==='RA8'||v==='RA8#'){lv=3;document.getElementById('cb').style.display='none';document.getElementById('bg').innerText="УРОВЕНЬ 3 / 66";document.getElementById('ti').innerText="ЗВУКОВАЯ ВОЛНА";document.getElementById('de').innerText="Скачай звук. Посмотри волны в онлайн-спектроанализаторе. Введи 4 цифры и ЗАПОМНИ ИХ ДО КОНЦА!";var a=document.createElement('a');a.href=wav();a.setAttribute('download','013.wav');a.className='dl';a.innerText='СКАЧАТЬ .WAV';var b=document.getElementById('ex');b.innerHTML='';b.appendChild(a)}else dead()}else if(lv===3){if(v==='1103'){lv=4;document.getElementById('ex').innerHTML='';document.getElementById('eye').style.display='none';ld(0);yt=setInterval(function(){if(lv===4){var f=document.getElementById('fy');f.style.display='flex';setTimeout(function(){f.style.display='none'},80)}},2800)}else dead()}else if(lv>=4&&lv<=65){var p=raw.at(lv-4).split(";");if(v===p.at(2)){if(lv===4&&yt)clearInterval(yt);lv++;if(lv<=65)ld(lv-4);else{document.getElementById('bg').innerText="УРОВЕНЬ 66 / 66 // ФИНАЛ";document.getElementById('ti').innerText="ПОСЛЕДНИЙ КОД";document.getElementById('de').innerText="Введи 4 цифры из звуковой волны (3-й уровень):"}}else dead()}else if(lv===66){if(v==='1103')win();else dead()}}
-function ld(i){var p=raw.at(i).split(";");document.getElementById('bg').innerText="УРОВЕНЬ "+lv+" / 66";document.getElementById('ti').innerText=p.at(0);document.getElementById('de').innerText=p.at(1)}
-function win(){ok=1;document.title="АХХАХА ТЕПЕРЬ ЖИВИ С ЭТИМ";document.getElementById('q').style.display='none';document.getElementById('tr').style.display='flex';initA();var f="293,329,392,329,493,493,440,293,329,392,329,440,440,392,420,360,390,310,260".split(","),d="200,200,200,200,450,450,700,200,200,200,200,450,450,700,140,140,140,140,200".split(","),t=0;f.forEach(function(x,i){var ms=Number(d.at(i));tn(ms,t,Number(x),'square',.25);t+=ms+60})}
 </script>
 </body>
 </html>
